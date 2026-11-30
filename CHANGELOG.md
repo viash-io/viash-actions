@@ -1,5 +1,9 @@
 # viash-actions unreleased
 
+## Breaking changes
+
+* Removed `project/check-concurrent-pr` (PR #69).
+
 ## New functionality
 
 * `pro/setup-vlint`: New action to install vlint (PR #58).
