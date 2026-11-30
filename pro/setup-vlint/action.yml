@@ -74,12 +74,12 @@ runs:
 
         command -v gh >/dev/null 2>&1 || fail "The GitHub CLI (gh) is not installed on this runner."
 
-        case "$(uname -s)-$(uname -m)" in
-          Darwin-arm64) target="aarch64-apple-darwin" ;;
-          Darwin-x86_64) target="x86_64-apple-darwin" ;;
-          Linux-aarch64 | Linux-arm64) target="aarch64-unknown-linux-gnu" ;;
-          Linux-x86_64) target="x86_64-unknown-linux-gnu" ;;
-          *) fail "No vlint release for $(uname -s) $(uname -m)." ;;
+        case "$RUNNER_OS-$RUNNER_ARCH" in
+          macOS-ARM64) target="aarch64-apple-darwin" ;;
+          macOS-X64) target="x86_64-apple-darwin" ;;
+          Linux-ARM64) target="aarch64-unknown-linux-gnu" ;;
+          Linux-X64) target="x86_64-unknown-linux-gnu" ;;
+          *) fail "No vlint release for $RUNNER_OS $RUNNER_ARCH." ;;
         esac
         asset="viash-lint-$target.tar.xz"
 
